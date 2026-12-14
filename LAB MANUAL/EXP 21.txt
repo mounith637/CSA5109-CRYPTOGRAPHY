@@ -1,0 +1,68 @@
+
+# ECB, CBC and CFB Modes with Padding
+
+def pad(text, size):
+    text += '1'
+    while len(text) % size != 0:
+        text += '0'
+    return text
+
+def encrypt(block, key):
+    return ''.join(
+        chr(ord(c) ^ key) for c in block
+    )
+
+def ecb(blocks, key):
+    return [encrypt(b, key) for b in blocks]
+
+def cbc(blocks, key):
+    result = []
+    previous = 'ABCD'
+
+    for b in blocks:
+        x = ''.join(
+            chr(ord(b[i]) ^ ord(previous[i]))
+            for i in range(len(b))
+        )
+        c = encrypt(x, key)
+        result.append(c)
+        previous = c
+
+    return result
+
+def cfb(blocks, key):
+    result = []
+    previous = 'ABCD'
+
+    for b in blocks:
+        stream = encrypt(previous, key)
+        c = ''.join(
+            chr(ord(b[i]) ^ ord(stream[i]))
+            for i in range(len(b))
+        )
+        result.append(c)
+        previous = c
+
+    return result
+
+# Input
+text = input("Enter plaintext: ")
+size = 4
+key = 5
+
+# Convert text to binary
+binary = ''.join(format(ord(c), '08b') for c in text)
+
+# Padding
+binary = pad(binary, 8)
+
+# Divide into blocks
+blocks = [
+    binary[i:i+8] for i in range(0, len(binary), 8)
+]
+
+# Display results
+print("\nPadded Binary:", binary)
+print("\nECB Output:", ecb(blocks, key))
+print("\nCBC Output:", cbc(blocks, key))
+print("\nCFB Output:", cfb(blocks, key))

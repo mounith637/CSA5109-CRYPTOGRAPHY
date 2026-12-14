@@ -1,0 +1,39 @@
+
+# CBC-MAC Length Extension Attack
+
+# Simple XOR-based block cipher for demonstration
+def encrypt(block, key):
+    return block ^ key
+
+# CBC-MAC calculation
+def cbc_mac(message, key):
+    state = 0
+
+    for block in message:
+        state = encrypt(state ^ block, key)
+
+    return state
+
+key = int(input("Enter key (0-255): "))
+x = int(input("Enter one-block message X (0-255): "))
+
+# MAC of one-block message
+T = cbc_mac([x], key)
+
+print("\nMAC of one-block message X:", T)
+
+# Construct two-block message X || (X XOR T)
+second_block = x ^ T
+
+print("Second block (X XOR T):", second_block)
+
+# Calculate MAC of two-block message
+T2 = cbc_mac([x, second_block], key)
+
+print("MAC of two-block message:", T2)
+
+# Verify the attack
+if T == T2:
+    print("\nLength extension attack successful!")
+else:
+    print("\nAttack failed!")

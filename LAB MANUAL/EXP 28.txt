@@ -1,0 +1,29 @@
+
+# Diffie-Hellman Key Exchange
+
+# Public values
+q = int(input("Enter prime number q: "))
+a = int(input("Enter public number a: "))
+
+# Secret keys
+x = int(input("Enter Alice's secret number: "))
+y = int(input("Enter Bob's secret number: "))
+
+# Step 1: Calculate public keys
+A = pow(a, x, q)
+B = pow(a, y, q)
+
+print("\nAlice sends:", A)
+print("Bob sends:", B)
+
+# Step 2: Calculate shared secret key
+key_alice = pow(B, x, q)
+key_bob = pow(A, y, q)
+
+print("\nAlice's shared key:", key_alice)
+print("Bob's shared key:", key_bob)
+
+if key_alice == key_bob:
+    print("Shared key established successfully!")
+else:
+    print("Key exchange failed!")

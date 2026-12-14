@@ -1,0 +1,37 @@
+
+
+p = 61
+q = 53
+
+n = p * q
+phi = (p - 1) * (q - 1)
+
+
+e1 = 17
+d1 = pow(e1, -1, phi)
+
+print("Original Public Key:", e1, n)
+print("Original Private Key:", d1)
+
+
+e2 = 7
+d2 = pow(e2, -1, phi)
+
+print("\nNew Public Key:", e2, n)
+print("New Private Key:", d2)
+
+
+message = 100
+cipher = pow(message, e2, n)
+
+print("\nEncrypted Message:", cipher)
+
+
+plain = pow(cipher, d2, n)
+
+print("Decrypted Message:", plain)
+
+
+old_plain = pow(cipher, d1, n)
+
+print("Decryption using old private key:", old_plain)

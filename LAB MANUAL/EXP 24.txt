@@ -1,0 +1,44 @@
+
+e = 31
+n = 3599
+
+
+p = 0
+q = 0
+
+for i in range(2, int(n**0.5) + 1):
+    if n % i == 0:
+        p = i
+        q = n // i
+        break
+
+
+phi = (p - 1) * (q - 1)
+
+
+def extended_gcd(a, b):
+    if b == 0:
+        return a, 1, 0
+
+    gcd, x1, y1 = extended_gcd(b, a % b)
+
+    x = y1
+    y = x1 - (a // b) * y1
+
+    return gcd, x, y
+
+
+gcd, x, y = extended_gcd(e, phi)
+
+if gcd == 1:
+    d = x % phi
+
+    print("RSA Private Key Generation")
+    print("p =", p)
+    print("q =", q)
+    print("n =", n)
+    print("Phi(n) =", phi)
+    print("Public Key (e) =", e)
+    print("Private Key (d) =", d)
+else:
+    print("Private key does not exist")

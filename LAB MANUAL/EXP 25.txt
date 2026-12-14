@@ -1,0 +1,44 @@
+
+# RSA Encryption and Private Key Recovery
+
+import math
+
+# Public key
+n = 3233
+e = 17
+
+# Plaintext block having a common factor with n
+M = 61
+
+# Step 1: Calculate GCD
+g = math.gcd(M, n)
+
+print("GCD of plaintext and n:", g)
+
+# Step 2: Find p and q
+if g > 1 and g < n:
+    p = g
+    q = n // p
+
+    print("p =", p)
+    print("q =", q)
+
+    # Step 3: Calculate Euler's totient
+    phi = (p - 1) * (q - 1)
+
+    # Step 4: Find private key
+    d = pow(e, -1, phi)
+
+    print("Phi(n) =", phi)
+    print("Private Key (d) =", d)
+
+    # Step 5: Encrypt plaintext
+    C = pow(M, e, n)
+    print("Encrypted block:", C)
+
+    # Step 6: Decrypt ciphertext
+    decrypted = pow(C, d, n)
+    print("Decrypted block:", decrypted)
+
+else:
+    print("No useful factor found")

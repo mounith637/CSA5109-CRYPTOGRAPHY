@@ -1,0 +1,33 @@
+
+
+p = 61
+q = 53
+
+n = p * q
+phi = (p - 1) * (q - 1)
+
+e = 17
+d = pow(e, -1, phi)
+
+message = input("Enter a message: ").upper()
+
+
+numbers = []
+
+for ch in message:
+    if ch.isalpha():
+        numbers.append(ord(ch) - ord('A'))
+
+
+cipher = [pow(x, e, n) for x in numbers]
+
+print("Numeric Plaintext:", numbers)
+print("Encrypted Message:", cipher)
+
+
+decrypted = [pow(x, d, n) for x in cipher]
+
+
+result = ''.join(chr(x + ord('A')) for x in decrypted)
+
+print("Decrypted Message:", result)

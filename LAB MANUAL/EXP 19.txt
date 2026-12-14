@@ -1,0 +1,23 @@
+
+from Crypto.Cipher import DES3
+from Crypto.Util.Padding import pad
+from Crypto.Random import get_random_bytes
+
+# Input
+plaintext = input("Enter plaintext: ")
+
+# 3DES key
+key = bytes.fromhex(
+    "0123456789ABCDEF23456789ABCDEF01456789ABCDEF0123"
+)
+
+# Generate IV
+iv = get_random_bytes(8)
+
+# Encryption
+cipher = DES3.new(key, DES3.MODE_CBC, iv)
+ciphertext = cipher.encrypt(pad(plaintext.encode(), 8))
+
+print("Original Text:", plaintext)
+print("IV:", iv.hex())
+print("Encrypted Text:", ciphertext.hex())

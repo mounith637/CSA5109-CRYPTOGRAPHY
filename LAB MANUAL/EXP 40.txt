@@ -1,0 +1,84 @@
+
+import random
+from collections import Counter
+
+# English letter frequencies (percentage)
+freq = {
+    'A': 8.2, 'B': 1.5, 'C': 2.8, 'D': 4.3,
+    'E': 12.7, 'F': 2.2, 'G': 2.0, 'H': 6.1,
+    'I': 7.0, 'J': 0.15, 'K': 0.77, 'L': 4.0,
+    'M': 2.4, 'N': 6.7, 'O': 7.5, 'P': 1.9,
+    'Q': 0.10, 'R': 6.0, 'S': 6.3, 'T': 9.1,
+    'U': 2.8, 'V': 1.0, 'W': 2.4, 'X': 0.15,
+    'Y': 2.0, 'Z': 0.07
+}
+
+# Common English letter pairs
+common = "TH HE IN ER AN RE ON AT EN ND TI ES OR TE OF ED IS IT AL AR ST TO NT NG SE HA AS OU IO LE VE CO ME DE HI RI RO IC NE"
+
+def decrypt(cipher, key):
+    return ''.join(key.get(c, c) for c in cipher)
+
+def score(text):
+    letters = [c for c in text if c.isalpha()]
+    if not letters:
+        return -999999
+
+    counts = Counter(letters)
+    n = len(letters)
+
+    # Compare letter frequencies
+    chi = 0
+    for c in freq:
+        expected = freq[c] * n / 100
+        chi += (counts[c] - expected) ** 2 / (expected + 0.01)
+
+    # Reward common English letter pairs
+    pair_score = 0
+    for i in range(len(text) - 1):
+        pair = text[i:i+2]
+        if pair in common.split():
+            pair_score += 3
+
+    return pair_score - chi * 0.2
+
+def frequency_attack(cipher, top):
+    letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    best = {}
+
+    for trial in range(100):
+        # Generate a random substitution mapping
+        values = list(letters)
+        random.shuffle(values)
+        key = dict(zip(letters, values))
+
+        current = decrypt(cipher, key)
+        current_score = score(current)
+
+        # Improve the mapping by swapping letters
+        for step in range(1500):
+            a, b = random.sample(letters, 2)
+            key[a], key[b] = key[b], key[a]
+
+            candidate = decrypt(cipher, key)
+            candidate_score = score(candidate)
+
+            if candidate_score > current_score:
+                current = candidate
+                current_score = candidate_score
+            else:
+                key[a], key[b] = key[b], key[a]
+
+        best[current] = current_score
+
+    return sorted(best.items(), key=lambda x: x[1], reverse=True)[:top]
+
+
+cipher = input("Enter ciphertext: ")
+top = int(input("How many possible plaintexts do you want? "))
+
+results = frequency_attack(cipher.upper(), top)
+
+print("\nTop possible plaintexts:")
+for i, (text, value) in enumerate(results, 1):
+    print(i, ":", text)

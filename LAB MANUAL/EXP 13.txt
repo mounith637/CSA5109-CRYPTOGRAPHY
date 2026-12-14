@@ -1,0 +1,53 @@
+
+
+import numpy as np
+
+def encrypt(text, key):
+    text = text.upper().replace(" ", "")
+    if len(text) % 2 != 0:
+        text += "X"
+
+    result = ""
+    for i in range(0, len(text), 2):
+        p = np.array([[ord(text[i])-65],
+                      [ord(text[i+1])-65]])
+        c = np.dot(key, p) % 26
+        result += chr(int(c[0][0])+65)
+        result += chr(int(c[1][0])+65)
+
+    return result
+
+def find_key(plain, cipher):
+    P = np.array([[ord(plain[0])-65, ord(plain[2])-65],
+                  [ord(plain[1])-65, ord(plain[3])-65]])
+
+    C = np.array([[ord(cipher[0])-65, ord(cipher[2])-65],
+                  [ord(cipher[1])-65, ord(cipher[3])-65]])
+
+    det = int(round(np.linalg.det(P))) % 26
+
+    inverse_det = pow(det, -1, 26)
+
+    inv = np.linalg.inv(P) * np.linalg.det(P)
+    inv = np.round(inv).astype(int) * inverse_det
+    inv = inv.astype(int) % 26
+
+    key = np.dot(C, inv) % 26
+    return key
+
+
+key = np.array([[9, 4], [5, 7]])
+
+plain = input("Enter known plaintext (4 letters): ").upper()
+cipher = encrypt(plain, key)
+
+print("Ciphertext:", cipher)
+
+recovered = find_key(plain, cipher)
+
+print("Recovered Key:")
+print(recovered)
+
+
+msg = input("Enter message to encrypt: ")
+print("Encrypted message:", encrypt(msg, recovered))

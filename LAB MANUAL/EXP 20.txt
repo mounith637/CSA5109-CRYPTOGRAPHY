@@ -1,0 +1,54 @@
+
+# ECB and CBC Error Propagation
+
+plaintext = input("Enter plaintext: ")
+
+# Divide plaintext into blocks of 4 characters
+blocks = [plaintext[i:i+4] for i in range(0, len(plaintext), 4)]
+
+# Simple XOR-based demonstration cipher
+key = 5
+
+def encrypt(block):
+    return ''.join(chr(ord(c) ^ key) for c in block)
+
+def decrypt(block):
+    return ''.join(chr(ord(c) ^ key) for c in block)
+
+# ECB Encryption
+ecb = [encrypt(b) for b in blocks]
+
+# CBC Encryption
+cbc = []
+previous = "ABCD"
+
+for b in blocks:
+    x = ''.join(chr(ord(b[i]) ^ ord(previous[i])) for i in range(len(b)))
+    c = encrypt(x)
+    cbc.append(c)
+    previous = c
+
+print("\nECB Ciphertext:", ecb)
+print("CBC Ciphertext:", cbc)
+
+# Introduce error in first ciphertext block
+ecb_error = ecb.copy()
+cbc_error = cbc.copy()
+
+ecb_error[0] = chr(ord(ecb_error[0][0]) ^ 1) + ecb_error[0][1:]
+cbc_error[0] = chr(ord(cbc_error[0][0]) ^ 1) + cbc_error[0][1:]
+
+# ECB Decryption
+print("\nECB after error:")
+for b in ecb_error:
+    print(decrypt(b))
+
+# CBC Decryption
+print("\nCBC after error:")
+previous = "ABCD"
+
+for c in cbc_error:
+    x = decrypt(c)
+    p = ''.join(chr(ord(x[i]) ^ ord(previous[i])) for i in range(len(x)))
+    print(p)
+    previous = c

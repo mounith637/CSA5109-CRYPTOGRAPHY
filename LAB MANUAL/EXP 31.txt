@@ -1,0 +1,29 @@
+
+# CMAC Subkey Generation
+
+# Example using a 128-bit block size
+Rb = 0x87
+BLOCK_SIZE = 128
+
+# Enter block cipher output (128-bit hexadecimal value)
+L = int(input("Enter 128-bit block cipher output in hex: "), 16)
+
+# Mask for 128 bits
+MASK = (1 << BLOCK_SIZE) - 1
+
+# Step 1: Generate first subkey
+if (L >> 127) & 1:
+    K1 = ((L << 1) & MASK) ^ Rb
+else:
+    K1 = (L << 1) & MASK
+
+# Step 2: Generate second subkey
+if (K1 >> 127) & 1:
+    K2 = ((K1 << 1) & MASK) ^ Rb
+else:
+    K2 = (K1 << 1) & MASK
+
+print("\nCMAC Subkey Generation")
+print("L  =", format(L, '032X'))
+print("K1 =", format(K1, '032X'))
+print("K2 =", format(K2, '032X'))

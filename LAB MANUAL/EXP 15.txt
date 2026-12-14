@@ -1,0 +1,33 @@
+
+cipher = input("Enter ciphertext: ").upper()
+top = int(input("Enter number of possible plaintexts: "))
+
+
+freq = "ETAOINSHRDLCUMWFGYPBVKJXQZ"
+
+results = []
+
+for key in range(26):
+    plain = ""
+
+    for ch in cipher:
+        if ch.isalpha():
+            p = (ord(ch) - 65 - key) % 26
+            plain += chr(p + 65)
+        else:
+            plain += ch
+
+   
+    score = 0
+    for i in range(26):
+        score += plain.count(freq[i]) * (26 - i)
+
+    results.append((score, key, plain))
+
+
+results.sort(reverse=True)
+
+print("\nTop", top, "Possible Plaintexts:")
+
+for score, key, plain in results[:top]:
+    print("Key:", key, "Plaintext:", plain)

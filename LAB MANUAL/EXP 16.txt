@@ -1,0 +1,32 @@
+
+import string
+
+cipher = input("Enter ciphertext: ").upper()
+top = int(input("Enter number of possible plaintexts: "))
+
+
+freq = "ETAOINSHRDLCUMWFGYPBVKJXQZ"
+
+results = []
+
+
+for shift in range(26):
+    mapping = {}
+
+    for i in range(26):
+        mapping[freq[i]] = chr((ord(freq[i]) - 65 + shift) % 26 + 65)
+
+    plain = ""
+
+    for ch in cipher:
+        if ch in mapping:
+            plain += mapping[ch]
+        else:
+            plain += ch
+
+    results.append((shift, plain))
+
+print("\nPossible Plaintexts:")
+
+for shift, plain in results[:top]:
+    print("Key:", shift, "Plaintext:", plain)

@@ -1,0 +1,34 @@
+
+# SHA-3 Capacity Lane Simulation
+# Permutation is ignored
+
+total_lanes = 25
+rate_lanes = 16
+capacity_lanes = 9
+
+# Initial state
+state = [1] * rate_lanes + [0] * capacity_lanes
+
+print("Total lanes:", total_lanes)
+print("Rate lanes:", rate_lanes)
+print("Capacity lanes:", capacity_lanes)
+
+print("\nInitial state:")
+print(state)
+
+# Absorb message blocks without permutation
+blocks = int(input("\nEnter number of message blocks: "))
+
+for i in range(blocks):
+    # Only rate lanes are updated
+    for j in range(rate_lanes):
+        state[j] ^= 1
+
+    print("After block", i + 1, ":", state)
+
+# Check capacity lanes
+if all(state[j] != 0 for j in range(rate_lanes, total_lanes)):
+    print("\nAll capacity lanes are nonzero.")
+else:
+    print("\nCapacity lanes remain zero.")
+    print("Time required: Never (without permutation).")

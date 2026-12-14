@@ -1,0 +1,40 @@
+
+from collections import Counter
+
+# English letter frequency order
+english = "ETAOINSHRDLCUMWFGYPBVKJXQZ"
+
+def frequency_attack(cipher, top):
+    counts = Counter(c for c in cipher.upper() if c.isalpha())
+
+    # Sort cipher letters by frequency
+    cipher_order = ''.join(
+        sorted(counts, key=counts.get, reverse=True)
+    )
+
+    results = []
+
+    # Try different shifts in frequency mapping
+    for shift in range(26):
+        mapping = {}
+
+        for i, ch in enumerate(cipher_order):
+            mapping[ch] = english[(i + shift) % 26]
+
+        plaintext = ''.join(
+            mapping.get(ch, ch) for ch in cipher.upper()
+        )
+
+        results.append(plaintext)
+
+    return results[:top]
+
+
+cipher = input("Enter ciphertext: ")
+top = int(input("Enter number of possible plaintexts: "))
+
+answers = frequency_attack(cipher, top)
+
+print("\nPossible plaintexts:")
+for i, text in enumerate(answers, 1):
+    print(i, ":", text)

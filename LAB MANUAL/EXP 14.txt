@@ -1,0 +1,48 @@
+
+def encrypt(text, key):
+    text = text.upper().replace(" ", "")
+    result = ""
+
+    for i in range(len(text)):
+        p = ord(text[i]) - 65
+        c = (p + key[i]) % 26
+        result += chr(c + 65)
+
+    return result
+
+
+def decrypt(cipher, key):
+    result = ""
+
+    for i in range(len(cipher)):
+        c = ord(cipher[i]) - 65
+        p = (c - key[i]) % 26
+        result += chr(p + 65)
+
+    return result
+
+
+
+plain = "SENDMOREMONEY"
+key = [9, 0, 1, 7, 23, 15, 21, 14, 11, 11, 2, 8, 9]
+
+cipher = encrypt(plain, key)
+
+print("Plaintext:", plain)
+print("Ciphertext:", cipher)
+
+
+new_plain = "CASHNOTNEEDED"
+
+new_key = []
+
+for i in range(len(cipher)):
+    c = ord(cipher[i]) - 65
+    p = ord(new_plain[i]) - 65
+    k = (c - p) % 26
+    new_key.append(k)
+
+print("\nNew Plaintext:", new_plain)
+print("New Key:", new_key)
+
+print("Decrypted Text:", decrypt(cipher, new_key))
